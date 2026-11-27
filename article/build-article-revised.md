@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-Can adaptive traffic signals reduce waiting time under different traffic-demand patterns? I built a SUMO- and Python-based prototype that compares a fixed-time controller with a traffic-responsive controller on the same network and route demand. In the initial single-run experiments, adaptive control reduced average waiting time by **24.7%** in the balanced scenario and **35.7%** in the north-south-heavy scenario; I then ran five matched random seeds per scenario to test whether those improvements remain consistent rather than relying on one run.
+Can adaptive traffic signals reduce waiting time under different traffic-demand patterns? I built a SUMO- and Python-based prototype that compares a fixed-time controller with a traffic-responsive controller on the same network and route demand. The initial single-run results were **24.7%** and **35.7% lower waiting time**, but these values are explicitly **preliminary**; five matched random seeds were then used to produce the validated results below.
 
 ## Research question
 
@@ -59,10 +59,10 @@ The multi-seed results are lower than the initial single-run percentages, which 
 ## Show-it
 
 > **Show-it: Reproducible simulation demo**  
-> The project repository contains the SUMO network, Python controller, experiment scripts, raw CSV results, aggregation script, and a 3D replay of the network. A 3+ minute video demonstrates the fixed-time baseline, the adaptive controller, the simulation output, and the resulting metrics.  
+> The project repository contains the SUMO network, Python controller, experiment scripts, raw CSV results, aggregation script, and a 3D replay of the network. The demonstration is designed to be longer than three minutes and shows the Fixed-Time baseline, the Adaptive controller, the replay output, the comparison graphs, and the study limitations.  
 >  
-> **Video:** [Add the recorded video link]  
-> **Code and experiments:** https://github.com/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin
+> **Video:** **Paste the final Loom link here after recording.**  
+> **Code, experiments, and 3D viewer:** https://github.com/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin
 
 ## What I learned
 

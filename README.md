@@ -39,7 +39,7 @@ python simulator.py --controller adaptive --scenario balanced --seed 11 --steps 
 
 The recommended presentation viewer is `advanced/final3d/START_FINAL_3D.bat`. Extract the repository or the final ZIP, double-click that launcher on Windows, and keep its command window open while Chrome runs at the local HTTP address. Do not open `viewer.html` directly with `file://`; the launcher avoids browser JSON/CORS problems and keeps Three.js local inside the package.
 
-The final viewer compares Fixed-Time, Local Adaptive, and Coordinated Adaptive on a 5×5 / 25-intersection SUMO network. It includes a procedural Istanbul-inspired 3D environment, traffic-light state replay, live queue telemetry, queue trajectory, and a 5×5 intersection-pressure heatmap. The map is a presentation context rather than a geospatially exact city map; traffic data, signal states, and metrics come from SUMO.
+The final viewer compares Fixed-Time and Adaptive on a 5×5 / 25-intersection SUMO network. It includes a procedural Istanbul-inspired 3D environment, traffic-light state replay, live queue telemetry, queue trajectory, an average-queue comparison chart, and a 5×5 intersection-pressure heatmap. The map is a presentation context rather than a geospatially exact city map; traffic data, signal states, and metrics come from SUMO.
 
 ## Repository map
 
@@ -57,4 +57,6 @@ This is a rule-based prototype with synthetic demand on a small research network
 
 ## Show-it
 
-A 3+ minute demonstration video will be linked here after recording. It will show the SUMO network, Fixed-Time baseline, Adaptive controller, metrics, and limitations.
+A 3+ minute demonstration video will be linked here after recording. It will show the SUMO network, Fixed-Time baseline, Adaptive controller, comparison graphs, metrics, and limitations.
+
+**Code and viewer:** https://github.com/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin
