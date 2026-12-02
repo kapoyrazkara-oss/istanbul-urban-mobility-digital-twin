@@ -32,7 +32,7 @@ The controller is not a machine-learning model. This is intentional: the first b
 
 ## The published work I am recreating
 
-The closest published reference for this Build is **“A Simple Traffic Signal Control Using Queue Length Information”** by Gurcan Comert, Mecit Cetin, and Negash Begashaw [1]. Their paper describes a queue-length-based adaptive signal controller that adjusts the maximum green time from the measured queues on competing approaches. This is the main idea I am recreating in a smaller and more transparent prototype.
+The closest research reference for this Build is **“A Simple Traffic Signal Control Using Queue Length Information”** by Gurcan Comert, Mecit Cetin, and Negash Begashaw [1]. Their paper describes a queue-length-based adaptive signal controller that adjusts the maximum green time from the measured queues on competing approaches. This is the main idea I am recreating in a smaller and more transparent prototype.
 
 My controller is not an exact reproduction of their implementation. Their study uses VISSIM, cycle-by-cycle queue-length estimation, and parameter optimisation for the control formula. My version uses Eclipse SUMO, Python/TraCI, and a simple bounded rule: it compares the stopped-vehicle counts on the active and opposing approaches, then adds a limited green extension when the difference is positive. It does not use connected-vehicle estimation, a learned model, or offline parameter optimisation.
 
