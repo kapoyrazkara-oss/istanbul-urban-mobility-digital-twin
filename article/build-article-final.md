@@ -1,93 +1,90 @@
 # From Research to Simulation: Building an Adaptive Traffic Signal System for Istanbul
 
-*How I turned my research about smart traffic lights into a working SUMO and Python prototype.*
+## TL;DR
 
-## From learning to building
+Can adaptive traffic signals reduce waiting time under different traffic-demand patterns? I built a SUMO- and Python-based prototype that compares a fixed-time controller with a traffic-responsive controller on the same network and route demand. The initial single-run results were **24.7%** and **35.7% lower waiting time**, but these values are explicitly **preliminary**; five matched random seeds were then used to produce the validated results below.
 
-In my previous article, [How Can AI and Adaptive Traffic Signal Systems Improve Urban Transportation?](https://medium.com/@ka.poyrazkara/how-can-ai-and-adaptive-traffic-signal-systems-improve-urban-transportation-d3025ebf36c6), I explored how traffic-responsive signal systems could help reduce urban congestion. I focused on Istanbul and argued that these systems should be tested through small, measurable pilots instead of being evaluated only through assumptions.
+## Research question
 
-For the Build stage, I wanted to turn that idea into something I could actually run and test.
+Can a simple, interpretable adaptive traffic-signal controller reduce vehicle waiting time compared with a fixed-time baseline under more than one traffic-demand pattern?
 
-## The question I wanted to answer
-
-My project asks:
-
-> Can a traffic-responsive signal controller reduce average waiting time compared with a fixed-time controller under uneven traffic conditions?
-
-My hypothesis was that an adaptive controller could reduce waiting time by giving more green time to the direction with greater traffic pressure, while still respecting safe phase transitions.
-
-## Why I used simulation
-
-As a student, I cannot change the traffic lights at a real intersection in Istanbul. A simulation gives me a safe and repeatable environment in which I can compare different strategies under the same conditions.
-
-I used [Eclipse SUMO](https://eclipse.dev/sumo/), an open-source traffic simulator, with Python and [TraCI](https://sumo.dlr.de/docs/Tutorials/TraCI4Traffic_Lights.html). TraCI allows an external Python program to read the state of a running simulation and control traffic lights.
-
-My first model contains one four-way intersection with north, south, east, and west approaches. Vehicles follow reproducible routes so that the two controllers can be compared fairly.
+The goal is not to claim that this prototype is ready for deployment in Istanbul. The goal is to build a small, measurable pilot that exposes the design trade-offs before a real intersection is considered.
 
 ## What I built
 
-I created two traffic signal controllers.
+The prototype uses Eclipse SUMO for microscopic traffic simulation and Python/TraCI for signal control. It contains a four-way signalised intersection for the original experiment and a larger 5×5 network for the digital-twin replay. The reproducible article experiment uses two route-demand patterns:
 
-The first is a fixed-time controller. It follows the same signal cycle regardless of the current traffic conditions.
+- **Balanced:** traffic is distributed across the approaches.
+- **North-south-heavy:** the north-south approaches receive heavier demand.
 
-The second is a traffic-responsive adaptive controller. It checks the number of stopped vehicles approaching the intersection from the north-south and east-west directions. When a green phase begins, the controller can extend that phase within a defined range if the active direction has greater traffic pressure.
+For each scenario, the same demand seed is used for both controllers.
 
-This first version is rule-based. It is adaptive, but it is not yet a machine-learning system. I made this distinction deliberately because I wanted to establish a reliable baseline before trying reinforcement learning or computer vision.
+## Controller design
 
-## Experiment design
+The fixed-time baseline follows the signal program already defined in the SUMO network. The adaptive controller is rule-based and deliberately interpretable:
 
-I tested both controllers in two scenarios:
+1. Measure stopped vehicles on the incoming approaches.
+2. Compare the active approach queue with the opposing approach queue.
+3. When the active direction has more pressure, extend the current green phase.
+4. Keep the extension bounded so that no direction can hold the signal indefinitely.
 
-- **Balanced traffic:** The north-south and east-west directions receive similar traffic demand.
-- **North-south-heavy traffic:** The north-south directions receive vehicles more frequently than the east-west directions.
+The controller is not a machine-learning model. This is intentional: the first build is designed to make the cause of each decision visible and reproducible. The exact minimum/maximum phase values, extension step, and demand rates are documented in the repository and are not tuned after looking at the final result.
 
-For each run, I recorded the number of completed vehicles, average waiting time, average travel time, and average time loss.
+## The published work I am recreating
 
-## Results
+The closest published reference for this Build is **“A Simple Traffic Signal Control Using Queue Length Information”** by Gurcan Comert, Mecit Cetin, and Negash Begashaw [1]. Their paper describes a queue-length-based adaptive signal controller that adjusts the maximum green time from the measured queues on competing approaches. This is the main idea I am recreating in a smaller and more transparent prototype.
 
-| Scenario | Controller | Completed vehicles | Average waiting time | Average travel time |
-|---|---:|---:|---:|---:|
-| Balanced | Fixed-time | 236 | 12.97 s | 67.52 s |
-| Balanced | Adaptive | 236 | 9.76 s | 64.14 s |
-| North-south heavy | Fixed-time | 300 | 15.62 s | 73.66 s |
-| North-south heavy | Adaptive | 300 | 10.05 s | 66.70 s |
+My controller is not an exact reproduction of their implementation. Their study uses VISSIM, cycle-by-cycle queue-length estimation, and parameter optimisation for the control formula. My version uses Eclipse SUMO, Python/TraCI, and a simple bounded rule: it compares the stopped-vehicle counts on the active and opposing approaches, then adds a limited green extension when the difference is positive. It does not use connected-vehicle estimation, a learned model, or offline parameter optimisation.
 
-In the balanced scenario, the adaptive controller reduced average waiting time by approximately **24.7%** compared with the fixed-time controller.
+This distinction also matters when comparing my work with **SURTRAC**, the real-time adaptive signal system developed by Carnegie Mellon University [2]. SURTRAC coordinates decentralised intersections by communicating projected vehicle outflows to neighbouring signals. My current Build does not recreate that network-level coordination. It is a local, rule-based controller that provides a clear first step before testing coordinated control.
 
-In the north-south-heavy scenario, the reduction was approximately **35.7%**.
+## Initial single-run result
 
-These results support my hypothesis under the tested simulation conditions. They do not mean that the same percentages would automatically be achieved at every real intersection in Istanbul.
+The first article experiment produced the following results:
 
-![Average waiting time comparison](../charts/waiting-time-comparison.png)
+| Scenario | Fixed-time waiting | Adaptive waiting | Initial change |
+|---|---:|---:|---:|
+| Balanced | 12.97 s | 9.76 s | 24.7% lower |
+| North-south-heavy | 15.62 s | 10.05 s | 35.7% lower |
+
+These values came from one run per controller and scenario. They are therefore preliminary, not a general claim about all traffic conditions.
+
+## Multi-seed validation
+
+To test repeatability, I added a script that runs five matched seeds across both scenarios and both controllers. The paired design is important: for a given seed, the fixed-time and adaptive controllers see the same generated demand.
+
+The aggregated table below is generated by `experiments/aggregate_results.py` after running `experiments/run_all.py`:
+
+| Scenario | Controller | n | Mean waiting time | Standard deviation | Improvement |
+|---|---|---:|---:|---:|---:|
+| Balanced | Fixed-time | 5 | 12.93 ± 0.31 s | 0.31 s | — |
+| Balanced | Adaptive | 5 | 10.52 ± 0.24 s | 0.24 s | 18.64% lower |
+| North-south-heavy | Fixed-time | 5 | 14.74 ± 0.30 s | 0.30 s | — |
+| North-south-heavy | Adaptive | 5 | 10.04 ± 0.47 s | 0.47 s | 31.89% lower |
+
+The multi-seed results are lower than the initial single-run percentages, which is exactly why the validation step was necessary. The revised claim is that adaptive control reduced mean waiting time by 18.64% in the balanced scenario and 31.89% in the north-south-heavy scenario across five matched seeds.
+
+## Show-it
+
+> **Show-it: Reproducible simulation demo**  
+> The project repository contains the SUMO network, Python controller, experiment scripts, raw CSV results, aggregation script, and a 3D replay of the network. The demonstration is designed to be longer than three minutes and shows the Fixed-Time baseline, the Adaptive controller, the replay output, the comparison graphs, and the study limitations.  
+>  
+> **Video:** **Paste the final Loom link here after recording.**  
+> **Code, experiments, and 3D viewer:** https://github.com/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin
 
 ## What I learned
 
-The biggest lesson was that a promising idea needs a measurable experiment. My first article helped me understand the problem and investigate existing approaches. The Build stage forced me to define a baseline, create repeatable traffic conditions, choose evaluation metrics, and compare two controllers fairly.
-
-I also learned that not every adaptive traffic-light system should automatically be called “AI.” My current controller uses traffic measurements and explicit rules. Calling it a rule-based adaptive controller is more technically accurate than describing it as a machine-learning model.
+The first implementation made the controller easy to run, but the review showed that “it ran once” is not enough evidence. The main improvement is therefore not another visual feature; it is the experimental protocol: matched seeds, multiple repetitions, explicit parameters, and an aggregation script. The initial 24.7% and 35.7% results did not survive unchanged, but the direction of the effect did.
 
 ## Limitations
 
-This is a small proof-of-concept simulation, not a complete model of Istanbul. It contains one intersection and simplified vehicle routes. It does not yet include pedestrians, buses, emergency vehicles, weather conditions, camera errors, or coordination between multiple intersections.
+This is a rule-based prototype on a small, synthetic network. It does not use live Istanbul detector data, does not reproduce a geospatially exact Istanbul corridor, and does not model every safety, pedestrian, weather, or public-transport constraint. The results should be interpreted as a simulation finding under the stated assumptions, not as a prediction of city-wide impact.
 
-The controller is also rule-based. A future version could compare it with reinforcement learning, but that would require careful reward design, more scenarios, and additional safety constraints.
+## Next step
 
-## What I will build next
+The next technical step is to compare the local controller with the coordinated controller in the 25-intersection digital-twin network, while preserving the same matched-seed evaluation protocol.
 
-My next step is to add a 3D visualization so that vehicles, queues, and traffic-light phases can be observed more clearly. I also want to explore public-transport and emergency-vehicle priority, pedestrian phases, and multiple connected intersections.
+## References
 
-In the longer term, real traffic data could make the scenarios more realistic. However, I wanted to start with a small and understandable prototype before adding more complexity.
-
-## Conclusion
-
-I started with a research question about whether adaptive traffic signals could help reduce congestion in Istanbul. I then built a SUMO and Python prototype that compares fixed-time and traffic-responsive control at a four-way intersection.
-
-In both tested scenarios, the adaptive controller produced a lower average waiting time. The result is limited to this simulation, but it gives the idea a measurable starting point.
-
-This project showed me the value of moving from learning to building: research helped me define the problem, while the prototype helped me test what actually happened.
-
-## Technical resources
-
-- [Eclipse SUMO](https://eclipse.dev/sumo/)
-- [SUMO Traffic Lights documentation](https://sumo.dlr.de/docs/Simulation/Traffic_Lights.html)
-- [TraCI traffic-light tutorial](https://sumo.dlr.de/docs/Tutorials/TraCI4Traffic_Lights.html)
+[1]: https://arxiv.org/abs/2006.06337 "A Simple Traffic Signal Control Using Queue Length Information — Gurcan Comert, Mecit Cetin, and Negash Begashaw"
+[2]: https://icll.ri.cmu.edu/projects/traffic/ "Surtrac: Scalable Urban Traffic Control — Carnegie Mellon University"

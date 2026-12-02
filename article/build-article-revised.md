@@ -30,6 +30,14 @@ The fixed-time baseline follows the signal program already defined in the SUMO n
 
 The controller is not a machine-learning model. This is intentional: the first build is designed to make the cause of each decision visible and reproducible. The exact minimum/maximum phase values, extension step, and demand rates are documented in the repository and are not tuned after looking at the final result.
 
+## The published work I am recreating
+
+The closest published reference for this Build is **“A Simple Traffic Signal Control Using Queue Length Information”** by Gurcan Comert, Mecit Cetin, and Negash Begashaw [1]. Their paper describes a queue-length-based adaptive signal controller that adjusts the maximum green time from the measured queues on competing approaches. This is the main idea I am recreating in a smaller and more transparent prototype.
+
+My controller is not an exact reproduction of their implementation. Their study uses VISSIM, cycle-by-cycle queue-length estimation, and parameter optimisation for the control formula. My version uses Eclipse SUMO, Python/TraCI, and a simple bounded rule: it compares the stopped-vehicle counts on the active and opposing approaches, then adds a limited green extension when the difference is positive. It does not use connected-vehicle estimation, a learned model, or offline parameter optimisation.
+
+This distinction also matters when comparing my work with **SURTRAC**, the real-time adaptive signal system developed by Carnegie Mellon University [2]. SURTRAC coordinates decentralised intersections by communicating projected vehicle outflows to neighbouring signals. My current Build does not recreate that network-level coordination. It is a local, rule-based controller that provides a clear first step before testing coordinated control.
+
 ## Initial single-run result
 
 The first article experiment produced the following results:
@@ -75,3 +83,8 @@ This is a rule-based prototype on a small, synthetic network. It does not use li
 ## Next step
 
 The next technical step is to compare the local controller with the coordinated controller in the 25-intersection digital-twin network, while preserving the same matched-seed evaluation protocol.
+
+## References
+
+[1]: https://arxiv.org/abs/2006.06337 "A Simple Traffic Signal Control Using Queue Length Information — Gurcan Comert, Mecit Cetin, and Negash Begashaw"
+[2]: https://icll.ri.cmu.edu/projects/traffic/ "Surtrac: Scalable Urban Traffic Control — Carnegie Mellon University"
