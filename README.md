@@ -60,3 +60,4 @@ This is a rule-based prototype with synthetic demand on a small research network
 A 3+ minute demonstration video will be linked here after recording. It will show the SUMO network, Fixed-Time baseline, Adaptive controller, comparison graphs, metrics, and limitations.
 
 **Code and viewer:** https://github.com/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin
+**Live prototype:** https://cdn.jsdelivr.net/gh/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin@main/advanced/final3d/viewer.html
