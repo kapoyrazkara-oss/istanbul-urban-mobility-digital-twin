@@ -73,7 +73,7 @@ Using the five matched seeds, adaptive control reduced mean waiting time by 18.6
 > **Show-it: Reproducible simulation demo**  
 > The project repository contains the SUMO network, Python controller, experiment scripts, raw CSV results, aggregation script, and a 3D replay of the network. The demonstration is designed to be longer than three minutes and shows the Fixed-Time baseline, the Adaptive controller, the replay output, the comparison graphs, and the study limitations.  
 >  
-> **Video:** **Paste the final Loom link here after recording.**  
+> **Video:** [Adaptive vs Fixed Traffic Lights Results — Loom](https://www.loom.com/share/1f8becae7371405f88fef6f677afd633)  
 > **Code, experiments, and 3D viewer:** https://github.com/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin
 
 ## What I learned
