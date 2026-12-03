@@ -45,10 +45,16 @@
 <div class="legend"><div><span class="dot g"></span>green&nbsp;&nbsp;<span class="dot a"></span>amber&nbsp;&nbsp;<span class="dot r"></span>red</div><div style="margin-top:5px"><span class="dot" style="background:#52d6a0"></span>low queue&nbsp;&nbsp;<span class="dot" style="background:#ffc861"></span>medium&nbsp;&nbsp;<span class="dot" style="background:#f45f69"></span>high</div></div>
 <section class="panel bottom"><div class="chart-wrap"><div class="chart-title">Network queue over time <span class="chart-legend"><i class="fixed-line"></i>Fixed-Time <i class="local-line"></i>Adaptive</span></div><canvas id="chart" class="chart"></canvas></div><div class="compare-wrap"><div class="chart-title">Average queue</div><canvas id="comparison" class="chart"></canvas><div id="compareNote" style="font-size:9px;color:var(--muted);margin-top:3px">Loading comparison…</div></div><div class="heat-wrap"><div class="heat-title">5×5 live queue heatmap</div><div id="heat" class="heat"></div></div></section>
 <script type="module">
-import * as THREE from './vendor/three.module.js';
-import { OrbitControls } from './vendor/OrbitControls.js';
+const HOST='https://cdn.jsdelivr.net/gh/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin@main/advanced/final3d/';
+const LOCAL=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+const ASSET=LOCAL?'./':HOST;
+const THREE_URL=ASSET+'vendor/three.module.js';
+const CONTROLS_URL=ASSET+'vendor/OrbitControls.js';
+const DATA_URL=ASSET+'data/';
+const THREE=await import(THREE_URL);
+const { OrbitControls }=await import(CONTROLS_URL);
 
-const PATHS={'rush-hour':{fixed:'./data/v2_fixed.json',local:'./data/v2_local.json'},balanced:{fixed:'./data/balanced_fixed.json',local:'./data/balanced_local.json'}};let DATA=PATHS['rush-hour'];
+const PATHS={'rush-hour':{fixed:DATA_URL+'v2_fixed.json',local:DATA_URL+'v2_local.json'},balanced:{fixed:DATA_URL+'balanced_fixed.json',local:DATA_URL+'balanced_local.json'}};let DATA=PATHS['rush-hour'];
 const LABELS={fixed:'Fixed-Time',local:'Adaptive'};
 const COLORS={fixed:0xff8b78,local:0x69d5c7};
 let datasets={}, scenario='rush-hour', mode='local', frameIndex=18, playing=true, lastTime=performance.now(), elapsed=0, speed=1, maxQueueSeen=0, selectedIntersection=null;
