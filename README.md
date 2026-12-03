@@ -37,7 +37,16 @@ python simulator.py --controller adaptive --scenario balanced --seed 11 --steps 
 
 ## Digital twin replay
 
-The recommended presentation viewer is `advanced/final3d/START_FINAL_3D.bat`. Extract the repository or the final ZIP, double-click that launcher on Windows, and keep its command window open while Chrome runs at the local HTTP address. Do not open `viewer.html` directly with `file://`; the launcher avoids browser JSON/CORS problems and keeps Three.js local inside the package.
+### Open the prototype
+
+**Browser prototype:** https://kapoyrazkara-oss.github.io/istanbul-urban-mobility-digital-twin/advanced/final3d/viewer.html
+
+If the browser link is unavailable, open the prototype locally:
+
+1. Click **Code → Download ZIP** on this GitHub page and extract the ZIP file.
+2. Open the extracted folder and double-click `advanced/final3d/START_FINAL_3D.bat` on Windows.
+3. Keep the command window open. The launcher starts a local server and opens the 3D viewer in Chrome.
+4. Do not double-click `viewer.html` directly; it must be opened through the launcher so the replay JSON files can load correctly.
 
 The final viewer compares Fixed-Time and Adaptive on a 5×5 / 25-intersection SUMO network. It includes a procedural Istanbul-inspired 3D environment, traffic-light state replay, live queue telemetry, queue trajectory, an average-queue comparison chart, and a 5×5 intersection-pressure heatmap. The map is a presentation context rather than a geospatially exact city map; traffic data, signal states, and metrics come from SUMO.
 
@@ -57,7 +66,7 @@ This is a rule-based prototype with synthetic demand on a small research network
 
 ## Show-it
 
-A 3+ minute demonstration video will be linked here after recording. It will show the SUMO network, Fixed-Time baseline, Adaptive controller, comparison graphs, metrics, and limitations.
+A 3+ minute demonstration video is available here. It shows the SUMO network, Fixed-Time baseline, Adaptive controller, comparison graphs, metrics, and limitations.
 
 **Code and viewer:** https://github.com/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin
-**Live prototype:** https://cdn.jsdelivr.net/gh/kapoyrazkara-oss/istanbul-urban-mobility-digital-twin@main/advanced/final3d/viewer.html
+**Video demonstration:** https://www.loom.com/share/1f8becae7371405f88fef6f677afd633
