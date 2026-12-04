@@ -17,6 +17,8 @@ Five matched random seeds were run for each controller and scenario. The same se
 
 The earlier single-run article numbers were 24.7% and 35.7%. They are preserved as preliminary results; this repository reports the multi-seed validation separately.
 
+The per-seed comparison is shown in [`results/figures/multiseed-per-seed-waiting-time.png`](results/figures/multiseed-per-seed-waiting-time.png). Each vertical connector compares Fixed-Time and Adaptive under the same matched traffic demand.
+
 ## Run the experiments
 
 Install SUMO and Python first, then:
